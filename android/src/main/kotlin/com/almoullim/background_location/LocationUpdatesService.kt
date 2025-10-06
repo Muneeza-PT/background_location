@@ -281,28 +281,3 @@ class LocationUpdatesService : Service() {
         }
     }
 }
-
-/**
- * Minimal helper to satisfy calls to Utils.* from the services.
- * Adds a 'requestingLocationUpdates(context)' alias for older call-sites.
- */
-object Utils {
-    private const val PREFS = "background_location_prefs"
-    private const val KEY_REQUESTING_LOCATION_UPDATES = "requesting_location_updates"
-
-    fun setRequestingLocationUpdates(context: Context, requesting: Boolean) {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        prefs.edit().putBoolean(KEY_REQUESTING_LOCATION_UPDATES, requesting).apply()
-    }
-
-    @JvmStatic
-    fun isRequestingLocationUpdates(context: Context): Boolean {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        return prefs.getBoolean(KEY_REQUESTING_LOCATION_UPDATES, false)
-    }
-
-    // Alias expected by BackgroundLocationService.kt
-    @JvmStatic
-    fun requestingLocationUpdates(context: Context): Boolean =
-        isRequestingLocationUpdates(context)
-}
